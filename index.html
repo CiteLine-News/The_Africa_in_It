@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta
+    name="description"
+    content="A richly designed African/American music trivia game built from If the Music Sounds American, Listen for the Africa in It."
+  >
+  <meta name="theme-color" content="#0d1624">
+  <title>The Africa in It</title>
+  <link rel="stylesheet" href="styles.v2.css">
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true">
+    <div class="backdrop-orb orb-a"></div>
+    <div class="backdrop-orb orb-b"></div>
+    <div class="backdrop-orb orb-c"></div>
+    <div class="backdrop-grid"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="hero panel" id="heroStage">
+      <div class="hero-copy">
+        <p class="eyebrow">Interactive music trivia</p>
+        <h1>The Africa in It</h1>
+        <p class="hero-lede">
+          A full-spectrum African/American trivia experience built from the ten essays as one work.
+          Move from foundations to return currents, switch between solo and hot-seat play, and choose
+          whether the clock is part of the challenge or not.
+        </p>
+
+        <section class="setup-shell panel-soft" aria-labelledby="setupTitle">
+          <div class="setup-copy">
+            <p class="eyebrow">Session Setup</p>
+            <h2 id="setupTitle">Pick your players and pace before you choose a mode.</h2>
+          </div>
+
+          <div class="setup-groups">
+            <div class="setup-group">
+              <span class="setup-label">Players</span>
+              <div class="option-row" id="playerPicker" role="group" aria-label="Player count">
+                <button class="option-chip is-active" type="button" data-player-count="1">1</button>
+                <button class="option-chip" type="button" data-player-count="2">2</button>
+                <button class="option-chip" type="button" data-player-count="3">3</button>
+                <button class="option-chip" type="button" data-player-count="4">4</button>
+              </div>
+            </div>
+
+            <div class="setup-group">
+              <span class="setup-label">Clock</span>
+              <div class="option-row" id="timingPicker" role="group" aria-label="Timer setting">
+                <button class="option-chip is-active" type="button" data-timer-option="off">Untimed</button>
+                <button class="option-chip" type="button" data-timer-option="45">45s</button>
+                <button class="option-chip" type="button" data-timer-option="60">60s</button>
+                <button class="option-chip" type="button" data-timer-option="90">90s</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="hero-actions">
+          <button class="button button-primary" id="startCoreButton" type="button">Start Core Game</button>
+          <button class="button button-secondary" id="startRandomButton" type="button">Random Mix</button>
+          <button class="button button-secondary" id="startStoryButton" type="button">Story Set</button>
+          <button class="button button-secondary" id="startDeepCutButton" type="button">Deep Cut</button>
+        </div>
+
+        <div class="hero-stats">
+          <article class="stat-card">
+            <span class="stat-label">Chapters</span>
+            <strong id="chapterCount">10</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Question Bank</span>
+            <strong id="questionCount">40</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Best Core Score</span>
+            <strong id="bestCoreScore">0</strong>
+          </article>
+        </div>
+      </div>
+
+      <aside class="hero-brief panel-soft" aria-labelledby="briefTitle">
+        <div class="brief-heading">
+          <p class="eyebrow">How It Plays</p>
+          <h2 id="briefTitle">Learn the method, then test your ear.</h2>
+        </div>
+
+        <div class="mode-stack">
+          <article class="mode-card">
+            <span class="mode-kicker">Core Game</span>
+            <h3>Easy to hard across the whole ten-chapter work.</h3>
+            <p>The default path: broad coverage, clean difficulty ramp, and strong replay value.</p>
+          </article>
+
+          <article class="mode-card">
+            <span class="mode-kicker">Random Mix</span>
+            <h3>Shuffled questions from across the full archive.</h3>
+            <p>Perfect when you want surprise instead of a built-in difficulty ladder.</p>
+          </article>
+
+          <article class="mode-card">
+            <span class="mode-kicker">Story Set</span>
+            <h3>A guided dramatic arc through the central ideas.</h3>
+            <p>Best for a first run, a classroom demo, or a strong narrative sweep.</p>
+          </article>
+
+          <article class="mode-card">
+            <span class="mode-kicker">Deep Cut</span>
+            <h3>Tougher material pulled from the denser end of the bank.</h3>
+            <p>Made for mastery runs, strong players, and repeat sessions.</p>
+          </article>
+
+          <article class="mode-card">
+            <span class="mode-kicker">Chapter Spotlight</span>
+            <h3>Focus on one chapter at a time from the wall below.</h3>
+            <p>Useful for teaching, close reading, or sharpening one section before a replay.</p>
+          </article>
+        </div>
+      </aside>
+    </header>
+
+    <main class="main-layout">
+      <nav class="browse-tabs panel-soft" id="browseTabs" aria-label="Browse views">
+        <button class="tab-button is-active" type="button" data-browse-tab="play">Game Board</button>
+        <button class="tab-button" type="button" data-browse-tab="library">Information Library</button>
+      </nav>
+
+      <section class="chapter-stage panel" id="chapterStage" aria-labelledby="chapterStageTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Chapter Wall</p>
+            <h2 id="chapterStageTitle">Choose your route through the work</h2>
+          </div>
+          <p class="section-note">
+            Every chapter card opens an easy-to-hard spotlight deck with explanations grounded in the writing itself.
+          </p>
+        </div>
+
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </section>
+
+      <section class="library-stage panel is-hidden" id="libraryStage" aria-labelledby="libraryTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Information Library</p>
+            <h2 id="libraryTitle">Read the full chapters between games</h2>
+          </div>
+          <p class="section-note">
+            Open any chapter below, or move from Chapter 1 through Chapter 10 in order. The reading library disappears while a game is active.
+          </p>
+        </div>
+
+        <div class="library-hero panel-soft">
+          <div>
+            <p class="eyebrow">Read In Order</p>
+            <h3>Want the whole work from start to finish?</h3>
+            <p>Start with Chapter 1, then move down the sequence. It is all here for pre-game study and post-game review.</p>
+          </div>
+          <a class="button button-primary" href="library/chapter-01-root-system.pdf" target="_blank" rel="noopener">
+            Start With Chapter 1
+          </a>
+        </div>
+
+        <div class="library-grid" id="libraryGrid"></div>
+      </section>
+
+      <section class="game-stage panel is-hidden" id="gameStage" aria-labelledby="questionTitle">
+        <div class="game-topline">
+          <div class="mode-chip" id="activeModeChip">Core Game</div>
+          <div class="scoreline">
+            <span class="score-pill"><strong id="scoreValue">0</strong><span>session</span></span>
+            <span class="score-pill"><strong id="streakValue">0</strong><span>streak</span></span>
+            <span class="score-pill"><strong id="turnValue">Solo</strong><span>turn</span></span>
+          </div>
+        </div>
+
+        <div class="player-strip" id="playerStrip" aria-label="Player scores"></div>
+
+        <div class="progress-shell">
+          <div class="progress-copy">
+            <p class="eyebrow" id="questionEyebrow">Chapter 1 | Root System</p>
+            <p class="progress-title"><span id="questionCounter">1 / 20</span> <span id="questionAnchor">On deck</span></p>
+          </div>
+          <div class="timer-shell" id="timerShell" aria-label="Question timer">
+            <div class="timer-track" id="timerTrack">
+              <div class="timer-fill" id="timerFill"></div>
+            </div>
+            <strong id="timerValue">Untimed</strong>
+          </div>
+        </div>
+
+        <section class="prep-card panel-soft" id="prepCard" aria-labelledby="prepTitle">
+          <div class="prep-copy">
+            <p class="eyebrow">Get Ready</p>
+            <h2 id="prepTitle">Round 1 is on deck.</h2>
+            <p id="prepText">
+              Take a breath, pass the screen if needed, and reveal the question only when the current player is ready.
+            </p>
+          </div>
+
+          <div class="prep-meta">
+            <div class="prep-pills">
+              <span class="prep-pill" id="prepRound">Round 1 of 20</span>
+              <span class="prep-pill" id="prepChapter">Chapter 1 | Root System</span>
+              <span class="prep-pill" id="prepDifficulty">Easy</span>
+              <span class="prep-pill" id="prepTiming">Untimed</span>
+            </div>
+            <button class="button button-primary" id="revealQuestionButton" type="button">Reveal Question</button>
+          </div>
+        </section>
+
+        <div class="question-layout is-hidden" id="questionLayout">
+          <article class="question-card panel-soft">
+            <div class="question-header">
+              <p class="eyebrow">Current Prompt</p>
+              <h2 id="questionTitle">Question text</h2>
+            </div>
+
+            <div class="choice-grid" id="choiceGrid" role="group" aria-labelledby="questionTitle"></div>
+
+            <div class="feedback-card is-hidden" id="feedbackCard" aria-live="polite">
+              <div class="feedback-header">
+                <span class="feedback-badge" id="feedbackBadge">Correct</span>
+                <p class="feedback-score" id="feedbackScore">+100 points</p>
+              </div>
+              <h3 id="feedbackTitle">Nice catch.</h3>
+              <p id="feedbackText"></p>
+              <p class="feedback-anchor" id="feedbackAnchor"></p>
+              <button class="button button-primary" id="nextQuestionButton" type="button">Next Question</button>
+            </div>
+          </article>
+
+          <aside class="context-card panel-soft">
+            <div class="context-block">
+              <p class="eyebrow">Chapter Focus</p>
+              <h3 id="contextChapterTitle">Root System</h3>
+              <p id="contextChapterSummary"></p>
+            </div>
+
+            <div class="context-block">
+              <p class="eyebrow">Listen For</p>
+              <p id="contextListenFor"></p>
+            </div>
+
+            <div class="context-block">
+              <p class="eyebrow">Question Settings</p>
+              <p id="contextDifficulty"></p>
+            </div>
+
+            <div class="context-block">
+              <p class="eyebrow">Current Status</p>
+              <div class="status-grid">
+                <article class="status-card">
+                  <span>Correct</span>
+                  <strong id="correctCount">0</strong>
+                </article>
+                <article class="status-card">
+                  <span>Misses</span>
+                  <strong id="missCount">0</strong>
+                </article>
+                <article class="status-card">
+                  <span>Mode Best</span>
+                  <strong id="modeBestValue">0</strong>
+                </article>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="results-stage panel is-hidden" id="resultsStage" aria-labelledby="resultsTitle">
+        <div class="results-hero">
+          <div class="results-copy">
+            <p class="eyebrow">Session Complete</p>
+            <h2 id="resultsTitle">Groove Archivist</h2>
+            <p id="resultsSummary"></p>
+
+            <div class="results-actions">
+              <button class="button button-primary" id="replayModeButton" type="button">Replay This Mode</button>
+              <button class="button button-secondary" id="backToChaptersButton" type="button">Back To Home</button>
+            </div>
+          </div>
+
+          <div class="score-orb">
+            <span class="orb-label">Final Score</span>
+            <strong id="finalScoreValue">0</strong>
+            <span class="orb-note" id="accuracyValue">0% accuracy</span>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <article class="results-panel panel-soft">
+            <p class="eyebrow">Breakdown</p>
+            <div class="results-metrics">
+              <div class="metric-card">
+                <span>Correct</span>
+                <strong id="resultsCorrect">0</strong>
+              </div>
+              <div class="metric-card">
+                <span>Best streak</span>
+                <strong id="resultsStreak">0</strong>
+              </div>
+              <div class="metric-card">
+                <span>Mode best</span>
+                <strong id="resultsBest">0</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="results-panel panel-soft is-hidden" id="playerResultsPanel">
+            <p class="eyebrow">Player Scores</p>
+            <div class="player-results" id="playerResults"></div>
+          </article>
+
+          <article class="results-panel panel-soft">
+            <p class="eyebrow">Chapter Mastery</p>
+            <div class="chapter-breakdown" id="chapterBreakdown"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="archive-stage panel" id="archiveStage" aria-labelledby="archiveTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Built From The Writing</p>
+            <h2 id="archiveTitle">What this game is tuned to hear</h2>
+          </div>
+          <p class="section-note">
+            The vocabulary comes from the recurring claims in the essays: layered time, communal response,
+            bent pitch, Black sacred method, groove architecture, archive-driven production, and the return current.
+          </p>
+        </div>
+
+        <div class="archive-grid">
+          <article class="archive-card">
+            <span class="archive-kicker">Core Flow</span>
+            <h3>Whole-work trivia that ramps from easy to hard</h3>
+            <p>
+              The default experience treats the ten chapters as a single long argument rather than as disconnected installments.
+            </p>
+          </article>
+
+          <article class="archive-card">
+            <span class="archive-kicker">Access</span>
+            <h3>Multiplayer, manual reveals, timed or untimed</h3>
+            <p>
+              Hot-seat play, longer clock options, and an untimed mode make it easier to use in classrooms, groups, and accessibility-first settings.
+            </p>
+          </article>
+
+          <article class="archive-card">
+            <span class="archive-kicker">Library</span>
+            <h3>The full chapters are available between sessions</h3>
+            <p>
+              Players can study the writing, then jump back into the game without the reading library staying open during live rounds.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.v2.js"></script>
+  <script src="app.v2.js"></script>
+</body>
+</html>
